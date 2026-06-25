@@ -1,0 +1,22 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14254A"/>
+      <stop offset="1" stop-color="#1E3A6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- mark -->
+  <g transform="translate(90,150) scale(1.5)">
+    <polyline points="14,96 52,52 90,30" fill="none" stroke="#19C39C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="26,96 90,26 154,96" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="96" r="7" fill="#19C39C"/><circle cx="52" cy="52" r="7" fill="#19C39C"/>
+    <circle cx="90" cy="26" r="9" fill="#19C39C" stroke="#ffffff" stroke-width="4"/>
+  </g>
+  <text x="380" y="250" font-family="Helvetica, Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="6" fill="#ffffff">VERTEX</text>
+  <text x="384" y="298" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="10" fill="#19C39C">SEO CONSULTING</text>
+  <text x="90" y="430" font-family="Helvetica, Arial, sans-serif" font-size="48" font-weight="800" fill="#ffffff">Сайт теряет трафик? Найдём причину.</text>
+  <text x="90" y="492" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#c3d0e6">Бесплатный экспресс-аудит под Яндекс и Google</text>
+  <rect x="90" y="528" width="300" height="58" rx="29" fill="#19C39C"/>
+  <text x="240" y="566" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Получить аудит</text>
+</svg>

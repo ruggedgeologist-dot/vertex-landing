@@ -276,16 +276,39 @@
 </footer>
 
 <script>
-  // --- Обработка формы (Formspree) ---
-  // Заявки приходят на почту, привязанную к форме Formspree.
-  // Позже можно заменить на Supabase (таблица leads) — см. файл-досье проекта.
+  // --- Обработка формы ---
+  // Заявка уходит в ДВА места: на почту (Formspree) и в базу (Supabase, таблица leads).
   var FORM_ENDPOINT = 'https://formspree.io/f/xqevplry';
+  var SUPABASE_URL = 'https://zplqscbbpobjgokyihhb.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_LDZrumyEDjEQMzngmhhKUQ_hL5J-Olg'; // публичный ключ, защищён RLS
+
   var form = document.getElementById('leadForm');
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     var btn = form.querySelector('button[type="submit"]');
     var old = btn.textContent;
     btn.disabled = true; btn.textContent = 'Отправляем…';
+
+    var lead = {
+      name: document.getElementById('name').value,
+      site: document.getElementById('site').value,
+      contact: document.getElementById('contact').value,
+      problem: document.getElementById('problem').value
+    };
+
+    // 1) Сохраняем в базу Supabase (не блокирует — если не выйдет, останется почта)
+    fetch(SUPABASE_URL + '/rest/v1/leads', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(lead)
+    }).catch(function(){});
+
+    // 2) Уведомление на почту через Formspree (основной канал)
     try {
       var resp = await fetch(FORM_ENDPOINT, {
         method: 'POST',
